@@ -18,7 +18,7 @@ public class ParticipantMemResponseTest {
 
     private ExperimentItem createExpItemMockWithChunk(String corChunk){
         ExperimentItem item = mock(ExperimentItem.class);
-        when(item.getCorrectEvaluation()).thenReturn(corChunk);
+        when(item.getMemoryChunk()).thenReturn(corChunk);
         return(item);
     }
 

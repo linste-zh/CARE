@@ -27,7 +27,7 @@ public class CsvItemRowGenerator {
         };
     }
 
-    public static String[] generateRow(String experimentName, String participantName, String sectionName, ExperimentItem item, ParticipantEvalResponse evalRes, ParticipantMemResponse memRes){
+    public static String[] generateFullRow(String experimentName, String participantName, String sectionName, ExperimentItem item, ParticipantEvalResponse evalRes, ParticipantMemResponse memRes){
         return new String[]{
                 experimentName,
                 participantName,

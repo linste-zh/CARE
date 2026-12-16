@@ -120,7 +120,7 @@ public class CsvItemRowGeneratorTest {
     }
 
     @Property
-    void createRowExpItemWithDate(@ForAll String experimentName, @ForAll String participantName, @ForAll String sectionName, @ForAll Integer pos, @ForAll Long dateSeed, @ForAll String txt, @ForAll String val, @ForAll("randomEvalType") EvalType eval, @ForAll String chunk){
+    void createFullRowWithDate(@ForAll String experimentName, @ForAll String participantName, @ForAll String sectionName, @ForAll Integer pos, @ForAll Long dateSeed, @ForAll String txt, @ForAll String val, @ForAll("randomEvalType") EvalType eval, @ForAll String chunk){
         Date date = new Date(dateSeed);
         ExperimentItem item = mock(ExperimentItem.class);
         when(item.getPosition()).thenReturn(pos);
@@ -155,11 +155,11 @@ public class CsvItemRowGeneratorTest {
                 "2"
         };
 
-        assertArrayEquals(exp, CsvItemRowGenerator.generateRow(experimentName, participantName, sectionName, item, evalRes, memRes));
+        assertArrayEquals(exp, CsvItemRowGenerator.generateFullRow(experimentName, participantName, sectionName, item, evalRes, memRes));
     }
 
     @Test
-    void createRowExpItemWithoutDate(){
+    void createFullRowWithoutDate(){
         String experimentName = "expName";
         String participantName = "parName";
         String sectionName = "secName";
@@ -202,7 +202,7 @@ public class CsvItemRowGeneratorTest {
                 "2"
         };
 
-        assertArrayEquals(exp, CsvItemRowGenerator.generateRow(experimentName, participantName, sectionName, item, evalRes, memRes));
+        assertArrayEquals(exp, CsvItemRowGenerator.generateFullRow(experimentName, participantName, sectionName, item, evalRes, memRes));
     }
 
 }

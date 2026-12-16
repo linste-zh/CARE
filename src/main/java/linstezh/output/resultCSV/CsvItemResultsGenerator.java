@@ -17,7 +17,7 @@ public class CsvItemResultsGenerator implements CsvResultsGenerator{
             for (ItemInterface item : section.getItems()) {
                 if (item.getType() == ItemType.EXPERIMENT) {
                     ExperimentItem expItem = (ExperimentItem) item;
-                    csvRows.add(CsvItemRowGenerator.generateRow(
+                    csvRows.add(CsvItemRowGenerator.generateFullRow(
                             manager.getExperimentTitle(),
                             manager.getParticipantName(),
                             section.getName(),

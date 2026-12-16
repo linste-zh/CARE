@@ -17,7 +17,7 @@ public class ExpItemAdapter {
         this.baseItem = item;
         this.itemID = item.getID();
         this.evalText = item.getDisplayText();
-        this.correctEval = item.getCorrectEvaluation();
+        this.correctEval = item.getCorrectEvaluation().toString();
         this.memoryChunk = item.getMemoryChunk();
         this.position = item.getPosition();
     }

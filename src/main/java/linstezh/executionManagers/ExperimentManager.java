@@ -3,6 +3,7 @@ package linstezh.executionManagers;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import linstezh.Main;
+import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
 import linstezh.businessLogicObjects.ActiveExperiment.Participant;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantEvalResponse;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantMemResponse;
@@ -97,7 +98,8 @@ public class ExperimentManager{
     }
 
     public void saveEvalResponse(ExperimentItem item, String response, int evalScore){
-        ParticipantEvalResponse newPER = new ParticipantEvalResponse(item, currentParticipant, response);
+        EvalResponse eval = EvalResponse.fromString(response);
+        ParticipantEvalResponse newPER = new ParticipantEvalResponse(item, currentParticipant, eval);
         newPER.setEvalScore(evalScore);
         evalResponses.put(item, newPER);
     }

@@ -1,5 +1,6 @@
 package linstezh.output.resultCSV;
 
+import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantEvalResponse;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantMemResponse;
 import linstezh.businessLogicObjects.Item.ExperimentItem;
@@ -42,8 +43,8 @@ public class CsvAggregatedRowGenerator {
                 section.getType().toString(),
                 extractDisplayTexts(sectionItems).toString(),
                 extractAffectiveValues(sectionItems).toString(),
-                extractCorrectEvaluations(sectionItems).toString(),
-                extractProvidedEvaluations(evalRes).toString(),
+                extractCorrectEvaluations(sectionItems).stream().map(EvalResponse::toString).toList().toString(),
+                extractProvidedEvaluations(evalRes).stream().map(EvalResponse::toString).toList().toString(),
                 Long.toString(section.maxEvalScore()),
                 Integer.toString(calculateEvaluationsScore(evalRes)),
                 extractCorrectMemoryChunks(sectionItems).toString(),
@@ -61,11 +62,12 @@ public class CsvAggregatedRowGenerator {
         return items.stream().map(ItemInterface::getAffectiveValue).toList();
     }
 
-    public static List<String> extractCorrectEvaluations(List<ItemInterface> items){
+    public static List<EvalResponse> extractCorrectEvaluations(List<ItemInterface> items){
+
         return items.stream().filter(item -> item.getType() == ItemTypes.EXPERIMENT).map(item -> (ExperimentItem) item).map(ExperimentItem::getCorrectEvaluation).toList();
     }
 
-    public static List<String> extractProvidedEvaluations(List<ParticipantEvalResponse> responses){
+    public static List<EvalResponse> extractProvidedEvaluations(List<ParticipantEvalResponse> responses){
         return responses.stream().map(ParticipantEvalResponse::getProvidedEvaluation).toList();
     }
 

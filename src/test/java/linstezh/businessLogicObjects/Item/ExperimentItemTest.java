@@ -1,10 +1,11 @@
 package linstezh.businessLogicObjects.Item;
 
+import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
 import linstezh.businessLogicObjects.Section.Section;
-import net.jqwik.api.ForAll;
-import net.jqwik.api.Property;
-import net.jqwik.api.PropertyDefaults;
+import net.jqwik.api.*;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -17,11 +18,11 @@ public class ExperimentItemTest {
 
     @BeforeEach
     void createExExpItem(){
-        exExpItem = new ExperimentItem(2, exBaseItem, "chunk", "eval");
+        exExpItem = new ExperimentItem(2, exBaseItem, "chunk", EvalResponse.YES);
     }
 
     @Property(tries = 1000)
-    void createInitialisedItem(@ForAll Integer id, @ForAll String chunk, @ForAll String eval){
+    void createInitialisedItem(@ForAll Integer id, @ForAll String chunk, @ForAll("randomEval") EvalResponse eval){
         ExperimentItem expItem = new ExperimentItem(id, exBaseItem, chunk, eval);
         assertEquals(id, expItem.getID());
         assertEquals(exBaseItem.getSection(), expItem.getSection());
@@ -33,6 +34,12 @@ public class ExperimentItemTest {
         assertEquals(chunk, expItem.getMemoryChunk());
         assertEquals(eval, expItem.getCorrectEvaluation());
     }
+
+    @Provide
+    Arbitrary<?> randomEval() {
+        return Arbitraries.of(EvalResponse.values());
+    }
+
 
     @Property
     void getAndSetId(@ForAll Integer id) {
@@ -55,10 +62,11 @@ public class ExperimentItemTest {
         assertEquals(val, exExpItem.getMemoryChunk());
     }
 
-    @Property
-    void getAndSetCorrectEvaluation(@ForAll String val) {
+    @ParameterizedTest
+    @EnumSource(EvalResponse.class)
+    void getAndSetCorrectEvaluation(EvalResponse eval) {
         createExExpItem();
-        exExpItem.setCorrectEvaluation(val);
-        assertEquals(val, exExpItem.getCorrectEvaluation());
+        exExpItem.setCorrectEvaluation(eval);
+        assertEquals(eval, exExpItem.getCorrectEvaluation());
     }
 }

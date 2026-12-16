@@ -1,5 +1,6 @@
 package linstezh.database.mapper;
 
+import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
 import linstezh.businessLogicObjects.Item.ExperimentItem;
 import linstezh.businessLogicObjects.Item.Item;
 import linstezh.businessLogicObjects.Item.ItemTypes;
@@ -7,9 +8,7 @@ import linstezh.businessLogicObjects.Section.Section;
 import linstezh.database.dbo.ExperimentItemDBO;
 import linstezh.database.dbo.ItemDBO;
 import linstezh.exceptions.MapperForeignKeyMismatch;
-import net.jqwik.api.ForAll;
-import net.jqwik.api.Property;
-import net.jqwik.api.PropertyDefaults;
+import net.jqwik.api.*;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -22,7 +21,7 @@ public class ExperimentItemMapperTest {
     ItemDBO mockItemDBO = mock(ItemDBO.class);
 
     @Property
-    void toDBO(@ForAll Integer id, @ForAll String chunk, @ForAll String eval){
+    void toDBO(@ForAll Integer id, @ForAll String chunk, @ForAll("randomEval") EvalResponse eval){
         when(mockItem.getID()).thenReturn(1);
         when(mockItemDBO.getID()).thenReturn(1);
 
@@ -33,6 +32,11 @@ public class ExperimentItemMapperTest {
         assertEquals(mockItemDBO, expItemDBO.getBaseItem());
         assertEquals(chunk, expItemDBO.getMemoryChunk());
         assertEquals(eval, expItemDBO.getCorrectEvaluation());
+    }
+
+    @Provide
+    Arbitrary<?> randomEval() {
+        return Arbitraries.of(EvalResponse.values());
     }
 
     @Property
@@ -59,7 +63,7 @@ public class ExperimentItemMapperTest {
         when(mockItem.getID()).thenReturn(1);
         when(mockItemDBO.getID()).thenReturn(2);
 
-        ExperimentItem expItem = new ExperimentItem(1, mockItem, "chunk", "eval");
+        ExperimentItem expItem = new ExperimentItem(1, mockItem, "chunk", EvalResponse.YES);
         assertThrows(MapperForeignKeyMismatch.class, () -> ExperimentItemMapper.toDBO(expItem, mockItemDBO));
     }
 
@@ -68,7 +72,7 @@ public class ExperimentItemMapperTest {
         when(mockItem.getID()).thenReturn(1);
         when(mockItemDBO.getID()).thenReturn(2);
 
-        ExperimentItemDBO expItemDBO = new ExperimentItemDBO(1, mockItemDBO, "chunk", "eval");
+        ExperimentItemDBO expItemDBO = new ExperimentItemDBO(1, mockItemDBO, "chunk", "yes");
 
         assertThrows(MapperForeignKeyMismatch.class, () -> ExperimentItemMapper.fromDBO(expItemDBO, mockItem));
     }

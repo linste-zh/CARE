@@ -1,11 +1,11 @@
 package linstezh.output.resultCSV;
 
-import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
+import linstezh.businessLogicObjects.ActiveExperiment.EvalType;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantEvalResponse;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantMemResponse;
 import linstezh.businessLogicObjects.Item.ExperimentItem;
 import linstezh.businessLogicObjects.Item.ItemInterface;
-import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
 import linstezh.businessLogicObjects.Section.SectionInterface;
 
 import java.util.List;
@@ -43,8 +43,8 @@ public class CsvAggregatedRowGenerator {
                 section.getType().toString(),
                 extractDisplayTexts(sectionItems).toString(),
                 extractAffectiveValues(sectionItems).toString(),
-                extractCorrectEvaluations(sectionItems).stream().map(EvalResponse::toString).toList().toString(),
-                extractProvidedEvaluations(evalRes).stream().map(EvalResponse::toString).toList().toString(),
+                extractCorrectEvaluations(sectionItems).stream().map(EvalType::toString).toList().toString(),
+                extractProvidedEvaluations(evalRes).stream().map(EvalType::toString).toList().toString(),
                 Long.toString(section.maxEvalScore()),
                 Integer.toString(calculateEvaluationsScore(evalRes)),
                 extractCorrectMemoryChunks(sectionItems).toString(),
@@ -62,12 +62,12 @@ public class CsvAggregatedRowGenerator {
         return items.stream().map(ItemInterface::getAffectiveValue).toList();
     }
 
-    public static List<EvalResponse> extractCorrectEvaluations(List<ItemInterface> items){
+    public static List<EvalType> extractCorrectEvaluations(List<ItemInterface> items){
 
-        return items.stream().filter(item -> item.getType() == ItemTypes.EXPERIMENT).map(item -> (ExperimentItem) item).map(ExperimentItem::getCorrectEvaluation).toList();
+        return items.stream().filter(item -> item.getType() == ItemType.EXPERIMENT).map(item -> (ExperimentItem) item).map(ExperimentItem::getCorrectEvaluation).toList();
     }
 
-    public static List<EvalResponse> extractProvidedEvaluations(List<ParticipantEvalResponse> responses){
+    public static List<EvalType> extractProvidedEvaluations(List<ParticipantEvalResponse> responses){
         return responses.stream().map(ParticipantEvalResponse::getProvidedEvaluation).toList();
     }
 
@@ -76,7 +76,7 @@ public class CsvAggregatedRowGenerator {
     }
 
     public static List<String> extractCorrectMemoryChunks(List<ItemInterface> items){
-        return items.stream().filter(item -> item.getType() == ItemTypes.EXPERIMENT).map(item -> (ExperimentItem) item).map(ExperimentItem::getMemoryChunk).toList();
+        return items.stream().filter(item -> item.getType() == ItemType.EXPERIMENT).map(item -> (ExperimentItem) item).map(ExperimentItem::getMemoryChunk).toList();
     }
 
     public static List<String> extractProvidedMemoryChunks(List<ParticipantMemResponse> responses){

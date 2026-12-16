@@ -1,6 +1,6 @@
 package linstezh.businessLogicObjects.ActiveExperiment;
 
-public enum EvalResponse {
+public enum EvalType {
     YES,
     NO,
     NULL;
@@ -15,11 +15,11 @@ public enum EvalResponse {
         };
     }
 
-    public static EvalResponse fromString(String str){
+    public static EvalType fromString(String str){
         return switch (str.toUpperCase()) {
-            case "YES" -> EvalResponse.YES;
-            case "NO" -> EvalResponse.NO;
-            case "NULL", "NA" -> EvalResponse.NULL;
+            case "YES" -> EvalType.YES;
+            case "NO" -> EvalType.NO;
+            case "NULL", "NA" -> EvalType.NULL;
             default -> null;
         };
     }

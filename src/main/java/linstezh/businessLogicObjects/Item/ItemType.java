@@ -1,6 +1,6 @@
 package linstezh.businessLogicObjects.Item;
 
-public enum ItemTypes {
+public enum ItemType {
     INFORMATION,
     EXPERIMENT,
     DISTRACTOR_TXT,

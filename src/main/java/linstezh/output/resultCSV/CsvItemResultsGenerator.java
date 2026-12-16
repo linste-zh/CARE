@@ -2,7 +2,7 @@ package linstezh.output.resultCSV;
 
 import linstezh.businessLogicObjects.Item.ExperimentItem;
 import linstezh.businessLogicObjects.Item.ItemInterface;
-import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
 import linstezh.businessLogicObjects.Section.SectionInterface;
 import linstezh.executionManagers.ExperimentManager;
 
@@ -15,7 +15,7 @@ public class CsvItemResultsGenerator implements CsvResultsGenerator{
         csvRows.add(CsvItemRowGenerator.generateHeaders());
         for (SectionInterface section : manager.getSections()) {
             for (ItemInterface item : section.getItems()) {
-                if (item.getType() == ItemTypes.EXPERIMENT) {
+                if (item.getType() == ItemType.EXPERIMENT) {
                     ExperimentItem expItem = (ExperimentItem) item;
                     csvRows.add(CsvItemRowGenerator.generateRow(
                             manager.getExperimentTitle(),

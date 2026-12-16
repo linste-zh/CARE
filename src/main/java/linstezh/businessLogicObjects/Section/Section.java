@@ -2,7 +2,7 @@ package linstezh.businessLogicObjects.Section;
 
 import linstezh.businessLogicObjects.Experiment.Experiment;
 import linstezh.businessLogicObjects.Item.ItemInterface;
-import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -11,12 +11,12 @@ import java.util.List;
 public class Section implements SectionInterface, Comparable<SectionInterface> {
     private int id;
     private Experiment experiment;
-    private SectionTypes type;
+    private SectionType type;
     private int position;
     private String name;
     private List<ItemInterface> items = new ArrayList<>();
 
-    public Section(int id, Experiment experiment, SectionTypes type, int position, String name){
+    public Section(int id, Experiment experiment, SectionType type, int position, String name){
         this.id = id;
         this.experiment = experiment;
         this.type = type;
@@ -44,11 +44,11 @@ public class Section implements SectionInterface, Comparable<SectionInterface> {
         return experiment.getID();
     }
 
-    public SectionTypes getType() {
+    public SectionType getType() {
         return type;
     }
 
-    public void setType(SectionTypes type) {
+    public void setType(SectionType type) {
         this.type = type;
     }
 
@@ -87,11 +87,11 @@ public class Section implements SectionInterface, Comparable<SectionInterface> {
     }
 
     public int maxEvalScore() {
-        return (int) items.stream().filter(item -> item.getType() == ItemTypes.EXPERIMENT).count();
+        return (int) items.stream().filter(item -> item.getType() == ItemType.EXPERIMENT).count();
     }
 
     public int maxMemoryScore() {
-        return (int) items.stream().filter(item -> item.getType() == ItemTypes.EXPERIMENT).count() * 2;
+        return (int) items.stream().filter(item -> item.getType() == ItemType.EXPERIMENT).count() * 2;
     }
 
     @Override

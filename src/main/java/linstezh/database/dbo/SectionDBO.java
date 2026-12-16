@@ -2,7 +2,7 @@ package linstezh.database.dbo;
 
 import com.j256.ormlite.field.DatabaseField;
 import com.j256.ormlite.table.DatabaseTable;
-import linstezh.businessLogicObjects.Section.SectionTypes;
+import linstezh.businessLogicObjects.Section.SectionType;
 
 @DatabaseTable(tableName = "sections")
 public class SectionDBO implements DBO{
@@ -13,7 +13,7 @@ public class SectionDBO implements DBO{
     private ExperimentDBO experimentID;
 
     @DatabaseField (columnName = "type", canBeNull = false)
-    private SectionTypes type;
+    private SectionType type;
 
     @DatabaseField (columnName = "position", canBeNull = false)
     private int position;
@@ -23,7 +23,7 @@ public class SectionDBO implements DBO{
 
     public SectionDBO(){}
 
-    public SectionDBO(int id, ExperimentDBO experimentID, SectionTypes type, int position, String name){
+    public SectionDBO(int id, ExperimentDBO experimentID, SectionType type, int position, String name){
         this.id = id;
         this.type = type;
         this.experimentID = experimentID;
@@ -51,11 +51,11 @@ public class SectionDBO implements DBO{
         this.experimentID = experimentID;
     }
 
-    public SectionTypes getType() {
+    public SectionType getType() {
         return type;
     }
 
-    public void setType(SectionTypes type) {
+    public void setType(SectionType type) {
         this.type = type;
     }
 

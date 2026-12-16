@@ -1,23 +1,21 @@
 package linstezh.output.resultCSV;
 
-import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
+import linstezh.businessLogicObjects.ActiveExperiment.EvalType;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantEvalResponse;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantMemResponse;
 import linstezh.businessLogicObjects.Item.ExperimentItem;
 import linstezh.businessLogicObjects.Item.Item;
 import linstezh.businessLogicObjects.Item.ItemInterface;
-import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
 import linstezh.businessLogicObjects.Section.Section;
 import linstezh.businessLogicObjects.Section.SectionInterface;
-import linstezh.businessLogicObjects.Section.SectionTypes;
+import linstezh.businessLogicObjects.Section.SectionType;
 import net.jqwik.api.*;
 import net.jqwik.api.constraints.IntRange;
 import net.jqwik.api.constraints.StringLength;
 import org.junit.jupiter.api.Test;
 
-import java.awt.image.AreaAveragingScaleFilter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -61,8 +59,8 @@ public class CsvAggregatedRowGeneratorTest{
 
         List<String> displayTexts = new ArrayList<>(List.of("text1", "text2", "text3", "text4", "text5"));
         List<String> affectiveValues = new ArrayList<>(List.of("val1", "val2", "val3", "val4", "val5"));
-        List<ItemTypes> types = new ArrayList<>(List.of(ItemTypes.INFORMATION, ItemTypes.EXPERIMENT, ItemTypes.DISTRACTOR_IMG, ItemTypes.EXPERIMENT, ItemTypes.DISTRACTOR_TXT));
-        List<EvalResponse> evals = new ArrayList<>(List.of(EvalResponse.YES, EvalResponse.NO));
+        List<ItemType> types = new ArrayList<>(List.of(ItemType.INFORMATION, ItemType.EXPERIMENT, ItemType.DISTRACTOR_IMG, ItemType.EXPERIMENT, ItemType.DISTRACTOR_TXT));
+        List<EvalType> evals = new ArrayList<>(List.of(EvalType.YES, EvalType.NO));
         List<String> mems = new ArrayList<>(List.of("chunk1", "chunk2"));
 
         List<ItemInterface> sectionItems = new ArrayList<>();
@@ -74,7 +72,7 @@ public class CsvAggregatedRowGeneratorTest{
             when(item.getType()).thenReturn(types.get(i));
             when(item.getDisplayText()).thenReturn(displayTexts.get(i));
             when(item.getAffectiveValue()).thenReturn(affectiveValues.get(i));
-            if(types.get(i) == ItemTypes.EXPERIMENT){
+            if(types.get(i) == ItemType.EXPERIMENT){
                 ParticipantMemResponse mem = mock(ParticipantMemResponse.class);
                 when(mem.getProvidedChunk()).thenReturn(mems.get(x));
                 when(mem.getMemorisationScore()).thenReturn(2);
@@ -98,7 +96,7 @@ public class CsvAggregatedRowGeneratorTest{
         SectionInterface section = mock(Section.class);
         when(section.getName()).thenReturn("secName");
         when(section.getPosition()).thenReturn(1);
-        when(section.getType()).thenReturn(SectionTypes.EXPERIMENT);
+        when(section.getType()).thenReturn(SectionType.EXPERIMENT);
         when(section.maxEvalScore()).thenReturn(2);
         when(section.maxMemoryScore()).thenReturn(4);
         when(section.getItems()).thenReturn(sectionItems);
@@ -113,8 +111,8 @@ public class CsvAggregatedRowGeneratorTest{
                "EXPERIMENT",
                 displayTexts.toString(),
                 affectiveValues.toString(),
-                evals.stream().map(EvalResponse::toString).toList().toString(),
-                evals.stream().map(EvalResponse::toString).toList().toString(),
+                evals.stream().map(EvalType::toString).toList().toString(),
+                evals.stream().map(EvalType::toString).toList().toString(),
                 "2",
                 "2",
                 mems.toString(),
@@ -158,16 +156,16 @@ public class CsvAggregatedRowGeneratorTest{
     }
 
     @Property
-    void extractCorrectEvaluations(@ForAll("randomEvalPairs") List<Tuple.Tuple2<ItemTypes, EvalResponse>> evalResponses) {
+    void extractCorrectEvaluations(@ForAll("randomEvalPairs") List<Tuple.Tuple2<ItemType, EvalType>> evalResponses) {
         exItems = new ArrayList<>();
-        List<EvalResponse> expResponses = new ArrayList<>();
-        for(Tuple.Tuple2<ItemTypes, EvalResponse> pair : evalResponses){
+        List<EvalType> expResponses = new ArrayList<>();
+        for(Tuple.Tuple2<ItemType, EvalType> pair : evalResponses){
             Item item = mock(Item.class);
-            ItemTypes type = pair.get1();
-            EvalResponse eval = pair.get2();
+            ItemType type = pair.get1();
+            EvalType eval = pair.get2();
             when(item.getType()).thenReturn(type);
 
-            if(type == ItemTypes.EXPERIMENT){
+            if(type == ItemType.EXPERIMENT){
                 ExperimentItem expItem = new ExperimentItem(0, item, "chunk", eval);
                 exItems.add(expItem);
                 expResponses.add(eval);
@@ -179,9 +177,9 @@ public class CsvAggregatedRowGeneratorTest{
     }
 
     @Provide
-    Arbitrary<List<Tuple.Tuple2<ItemTypes, EvalResponse>>> randomEvalPairs() {
-        Arbitrary<ItemTypes> first = Arbitraries.of(ItemTypes.class);
-        Arbitrary<EvalResponse> second = Arbitraries.of(EvalResponse.class);
+    Arbitrary<List<Tuple.Tuple2<ItemType, EvalType>>> randomEvalPairs() {
+        Arbitrary<ItemType> first = Arbitraries.of(ItemType.class);
+        Arbitrary<EvalType> second = Arbitraries.of(EvalType.class);
 
         return Combinators.combine(first, second)
                 .as(Tuple::of)
@@ -189,9 +187,9 @@ public class CsvAggregatedRowGeneratorTest{
     }
 
     @Property
-    void extractProvidedEvaluations(@ForAll List<EvalResponse> evals) {
+    void extractProvidedEvaluations(@ForAll List<EvalType> evals) {
         exEvalRes = new ArrayList<>();
-        for(EvalResponse eval : evals){
+        for(EvalType eval : evals){
             ParticipantEvalResponse res = mock(ParticipantEvalResponse.class);
             when(res.getProvidedEvaluation()).thenReturn(eval);
             exEvalRes.add(res);
@@ -215,17 +213,17 @@ public class CsvAggregatedRowGeneratorTest{
     }
 
     @Property
-    void extractCorrectMemoryChunks(@ForAll("randomMemPairs") List<Tuple.Tuple2<ItemTypes, String>> memResponses) {
+    void extractCorrectMemoryChunks(@ForAll("randomMemPairs") List<Tuple.Tuple2<ItemType, String>> memResponses) {
         exItems = new ArrayList<>();
         List<String> expChunks = new ArrayList<>();
-        for(Tuple.Tuple2<ItemTypes, String> pair : memResponses){
+        for(Tuple.Tuple2<ItemType, String> pair : memResponses){
             Item item = mock(Item.class);
-            ItemTypes type = pair.get1();
+            ItemType type = pair.get1();
             String chunk = pair.get2();
             when(item.getType()).thenReturn(type);
 
-            if(type == ItemTypes.EXPERIMENT){
-                ExperimentItem expItem = new ExperimentItem(0, item, chunk, EvalResponse.YES);
+            if(type == ItemType.EXPERIMENT){
+                ExperimentItem expItem = new ExperimentItem(0, item, chunk, EvalType.YES);
                 exItems.add(expItem);
                 expChunks.add(chunk);
             }else{
@@ -237,8 +235,8 @@ public class CsvAggregatedRowGeneratorTest{
     }
 
     @Provide
-    Arbitrary<List<Tuple.Tuple2<ItemTypes, String>>> randomMemPairs() {
-        Arbitrary<ItemTypes> first = Arbitraries.of(ItemTypes.class);
+    Arbitrary<List<Tuple.Tuple2<ItemType, String>>> randomMemPairs() {
+        Arbitrary<ItemType> first = Arbitraries.of(ItemType.class);
         Arbitrary<String> second = Arbitraries.strings().alpha().ofMinLength(0).ofMaxLength(30);
 
         return Combinators.combine(first, second)

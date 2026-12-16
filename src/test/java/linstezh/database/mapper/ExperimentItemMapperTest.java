@@ -1,9 +1,9 @@
 package linstezh.database.mapper;
 
-import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
+import linstezh.businessLogicObjects.ActiveExperiment.EvalType;
 import linstezh.businessLogicObjects.Item.ExperimentItem;
 import linstezh.businessLogicObjects.Item.Item;
-import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
 import linstezh.businessLogicObjects.Section.Section;
 import linstezh.database.dbo.ExperimentItemDBO;
 import linstezh.database.dbo.ItemDBO;
@@ -21,7 +21,7 @@ public class ExperimentItemMapperTest {
     ItemDBO mockItemDBO = mock(ItemDBO.class);
 
     @Property
-    void toDBO(@ForAll Integer id, @ForAll String chunk, @ForAll("randomEval") EvalResponse eval){
+    void toDBO(@ForAll Integer id, @ForAll String chunk, @ForAll("randomEval") EvalType eval){
         when(mockItem.getID()).thenReturn(1);
         when(mockItemDBO.getID()).thenReturn(1);
 
@@ -36,12 +36,12 @@ public class ExperimentItemMapperTest {
 
     @Provide
     Arbitrary<?> randomEval() {
-        return Arbitraries.of(EvalResponse.values());
+        return Arbitraries.of(EvalType.values());
     }
 
     @Property
     void fromDBO(@ForAll Integer id, @ForAll Integer baseId, @ForAll String chunk, @ForAll("randomEvalString") String eval){
-        Item baseItem = new Item(baseId, mock(Section.class), ItemTypes.EXPERIMENT, 1, "text", "value");
+        Item baseItem = new Item(baseId, mock(Section.class), ItemType.EXPERIMENT, 1, "text", "value");
         when(mockItemDBO.getID()).thenReturn(baseId);
         ExperimentItemDBO expItemDBO = new ExperimentItemDBO(id, mockItemDBO, chunk, eval);
 
@@ -68,7 +68,7 @@ public class ExperimentItemMapperTest {
         when(mockItem.getID()).thenReturn(1);
         when(mockItemDBO.getID()).thenReturn(2);
 
-        ExperimentItem expItem = new ExperimentItem(1, mockItem, "chunk", EvalResponse.YES);
+        ExperimentItem expItem = new ExperimentItem(1, mockItem, "chunk", EvalType.YES);
         assertThrows(MapperForeignKeyMismatch.class, () -> ExperimentItemMapper.toDBO(expItem, mockItemDBO));
     }
 

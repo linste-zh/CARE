@@ -1,6 +1,6 @@
 package linstezh.businessLogicObjects.Section;
 
-public enum SectionTypes {
+public enum SectionType {
     START,
     TRIAL,
     EXPERIMENT,

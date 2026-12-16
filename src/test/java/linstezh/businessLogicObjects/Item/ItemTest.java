@@ -23,11 +23,11 @@ public class ItemTest {
 
     @BeforeEach
     void createExItem(){
-        exItem = new Item(1, exSection, ItemTypes.INFORMATION, 1, "txt", "val");
+        exItem = new Item(1, exSection, ItemType.INFORMATION, 1, "txt", "val");
     }
 
     @Property(tries = 1000)
-    void createInitialisedItem(@ForAll Integer id, @ForAll("randomItemType") ItemTypes type, @ForAll Integer pos, @ForAll String txt, @ForAll String val){
+    void createInitialisedItem(@ForAll Integer id, @ForAll("randomItemType") ItemType type, @ForAll Integer pos, @ForAll String txt, @ForAll String val){
         Item newItem = new Item(id, exSection, type, pos, txt, val);
         assertEquals(id, newItem.getID());
         assertEquals(exSection, newItem.getSection());
@@ -40,7 +40,7 @@ public class ItemTest {
 
     @Provide
     Arbitrary<?> randomItemType() {
-        return Arbitraries.of(ItemTypes.values());
+        return Arbitraries.of(ItemType.values());
     }
 
     @Property
@@ -57,8 +57,8 @@ public class ItemTest {
     }
 
     @ParameterizedTest
-    @EnumSource(ItemTypes.class)
-    void getAndSetType(ItemTypes type) {
+    @EnumSource(ItemType.class)
+    void getAndSetType(ItemType type) {
         exItem.setType(type);
         assertEquals(type, exItem.getType());
     }

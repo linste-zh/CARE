@@ -6,7 +6,7 @@ import com.j256.ormlite.table.TableUtils;
 import linstezh.businessLogicObjects.Experiment.Experiment;
 import linstezh.businessLogicObjects.Item.Item;
 import linstezh.businessLogicObjects.Item.ItemInterface;
-import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
 import linstezh.businessLogicObjects.Section.Section;
 import linstezh.database.dao.ExperimentDAO;
 import linstezh.database.dao.ExperimentItemDAO;
@@ -90,7 +90,7 @@ public class DatabaseManager {
 
     public ItemInterface transformItemDBO(ItemDBO itemDBO, Section section) throws SQLException {
         Item item = ItemMapper.fromDBO(itemDBO, section);
-        if(item.getType() == ItemTypes.EXPERIMENT){
+        if(item.getType() == ItemType.EXPERIMENT){
             ExperimentItemDBO experimentInfo = experimentItemDAO.getByItemID(item.getID());
             return ExperimentItemMapper.fromDBO(experimentInfo, item);
         }else{

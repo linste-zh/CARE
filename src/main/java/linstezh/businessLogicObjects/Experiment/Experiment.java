@@ -1,7 +1,7 @@
 package linstezh.businessLogicObjects.Experiment;
 
 import linstezh.businessLogicObjects.Section.SectionInterface;
-import linstezh.businessLogicObjects.Section.SectionTypes;
+import linstezh.businessLogicObjects.Section.SectionType;
 
 import java.io.File;
 import java.io.IOException;
@@ -71,7 +71,7 @@ public class Experiment {
 
     public List<SectionInterface> getExperimentSections(){
         return sections.stream()
-                .filter(section -> section.getType() == SectionTypes.EXPERIMENT)
+                .filter(section -> section.getType() == SectionType.EXPERIMENT)
                 .collect(Collectors.toList());
     }
 

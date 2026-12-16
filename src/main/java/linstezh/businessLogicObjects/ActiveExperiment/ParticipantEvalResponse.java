@@ -5,10 +5,10 @@ import linstezh.businessLogicObjects.Item.ExperimentItem;
 public class ParticipantEvalResponse {
     private ExperimentItem item;
     private Participant participant;
-    private EvalResponse providedEvaluation;
+    private EvalType providedEvaluation;
     private Integer evalScore;
 
-    public ParticipantEvalResponse(ExperimentItem item, Participant participant, EvalResponse eval){
+    public ParticipantEvalResponse(ExperimentItem item, Participant participant, EvalType eval){
         this.item = item;
         this.participant = participant;
         this.providedEvaluation = eval;
@@ -30,11 +30,11 @@ public class ParticipantEvalResponse {
         this.participant = participant;
     }
 
-    public EvalResponse getProvidedEvaluation() {
+    public EvalType getProvidedEvaluation() {
         return providedEvaluation;
     }
 
-    public void setProvidedEvaluation(EvalResponse providedEvaluation) {
+    public void setProvidedEvaluation(EvalType providedEvaluation) {
         this.providedEvaluation = providedEvaluation;
     }
 

@@ -1,12 +1,12 @@
 package linstezh.output.resultCSV;
 
-import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
+import linstezh.businessLogicObjects.ActiveExperiment.EvalType;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantEvalResponse;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantMemResponse;
 import linstezh.businessLogicObjects.Item.ExperimentItem;
 import linstezh.businessLogicObjects.Item.Item;
 import linstezh.businessLogicObjects.Item.ItemInterface;
-import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
 import net.jqwik.api.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -22,12 +22,12 @@ import static org.mockito.Mockito.when;
 public class CsvItemRowGeneratorTest {
     @Provide
     Arbitrary<?> randomItemType() {
-        return Arbitraries.of(ItemTypes.values());
+        return Arbitraries.of(ItemType.values());
     }
 
     @Provide
     Arbitrary<?> randomEvalType() {
-        return Arbitraries.of(EvalResponse.values());
+        return Arbitraries.of(EvalType.values());
     }
 
     @Test
@@ -53,7 +53,7 @@ public class CsvItemRowGeneratorTest {
     }
 
     @Property
-    void createRowItemOnlyWithDate(@ForAll String experimentName, @ForAll String participantName, @ForAll String sectionName, @ForAll Integer pos, @ForAll Long dateSeed, @ForAll("randomItemType") ItemTypes type,  @ForAll String txt, @ForAll String val){
+    void createRowItemOnlyWithDate(@ForAll String experimentName, @ForAll String participantName, @ForAll String sectionName, @ForAll Integer pos, @ForAll Long dateSeed, @ForAll("randomItemType") ItemType type, @ForAll String txt, @ForAll String val){
         Date date = new Date(dateSeed);
         ItemInterface item = mock(Item.class);
         when(item.getPosition()).thenReturn(pos);
@@ -83,8 +83,8 @@ public class CsvItemRowGeneratorTest {
     }
 
     @ParameterizedTest
-    @EnumSource(ItemTypes.class)
-    void createRowItemOnlyWithoutDate(ItemTypes type){
+    @EnumSource(ItemType.class)
+    void createRowItemOnlyWithoutDate(ItemType type){
         String experimentName = "expName";
         String participantName = "parName";
         String sectionName = "secName";
@@ -120,12 +120,12 @@ public class CsvItemRowGeneratorTest {
     }
 
     @Property
-    void createRowExpItemWithDate(@ForAll String experimentName, @ForAll String participantName, @ForAll String sectionName, @ForAll Integer pos, @ForAll Long dateSeed, @ForAll String txt, @ForAll String val, @ForAll("randomEvalType") EvalResponse eval, @ForAll String chunk){
+    void createRowExpItemWithDate(@ForAll String experimentName, @ForAll String participantName, @ForAll String sectionName, @ForAll Integer pos, @ForAll Long dateSeed, @ForAll String txt, @ForAll String val, @ForAll("randomEvalType") EvalType eval, @ForAll String chunk){
         Date date = new Date(dateSeed);
         ExperimentItem item = mock(ExperimentItem.class);
         when(item.getPosition()).thenReturn(pos);
         when(item.getDisplayDate()).thenReturn(date);
-        when(item.getType()).thenReturn(ItemTypes.EXPERIMENT);
+        when(item.getType()).thenReturn(ItemType.EXPERIMENT);
         when(item.getDisplayText()).thenReturn(txt);
         when(item.getAffectiveValue()).thenReturn(val);
         when(item.getCorrectEvaluation()).thenReturn(eval);
@@ -144,7 +144,7 @@ public class CsvItemRowGeneratorTest {
                 sectionName,
                 Integer.toString(pos),
                 date.toString(),
-                ItemTypes.EXPERIMENT.toString(),
+                ItemType.EXPERIMENT.toString(),
                 txt,
                 val,
                 eval.toString(),
@@ -166,7 +166,7 @@ public class CsvItemRowGeneratorTest {
         int pos = 1;
         String txt = "txt";
         String val = "val";
-        ItemTypes type = ItemTypes.EXPERIMENT;
+        ItemType type = ItemType.EXPERIMENT;
 
 
         ExperimentItem item = mock(ExperimentItem.class);
@@ -175,11 +175,11 @@ public class CsvItemRowGeneratorTest {
         when(item.getType()).thenReturn(type);
         when(item.getDisplayText()).thenReturn(txt);
         when(item.getAffectiveValue()).thenReturn(val);
-        when(item.getCorrectEvaluation()).thenReturn(EvalResponse.YES);
+        when(item.getCorrectEvaluation()).thenReturn(EvalType.YES);
         when(item.getMemoryChunk()).thenReturn("chunk");
 
         ParticipantEvalResponse evalRes = mock(ParticipantEvalResponse.class);
-        when(evalRes.getProvidedEvaluation()).thenReturn(EvalResponse.YES);
+        when(evalRes.getProvidedEvaluation()).thenReturn(EvalType.YES);
         when(evalRes.getEvalScore()).thenReturn(1);
         ParticipantMemResponse memRes = mock(ParticipantMemResponse.class);
         when(memRes.getProvidedChunk()).thenReturn("chunk");

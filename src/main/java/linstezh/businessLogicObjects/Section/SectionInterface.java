@@ -7,7 +7,7 @@ import java.util.List;
 public interface SectionInterface extends Comparable<SectionInterface>{
     int getID();
     int getExperimentID();
-    SectionTypes getType();
+    SectionType getType();
     int getPosition();
     String getName();
     List<ItemInterface> getItems();

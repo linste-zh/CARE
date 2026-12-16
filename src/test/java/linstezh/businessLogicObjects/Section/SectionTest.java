@@ -3,7 +3,7 @@ package linstezh.businessLogicObjects.Section;
 import linstezh.businessLogicObjects.Experiment.Experiment;
 import linstezh.businessLogicObjects.Item.Item;
 import linstezh.businessLogicObjects.Item.ItemInterface;
-import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
 import net.jqwik.api.*;
 import net.jqwik.api.constraints.IntRange;
 import net.jqwik.api.constraints.Positive;
@@ -33,11 +33,11 @@ public class SectionTest {
 
     @BeforeEach
     void createExSection(){
-        exSection = new Section(1, exExperiment, SectionTypes.EXPERIMENT, 1, "name");
+        exSection = new Section(1, exExperiment, SectionType.EXPERIMENT, 1, "name");
     }
 
     @Property(tries = 1000)
-    void createInitialisedSection(@ForAll Integer id, @ForAll("randomSectionType") SectionTypes type, @ForAll Integer pos, @ForAll String name){
+    void createInitialisedSection(@ForAll Integer id, @ForAll("randomSectionType") SectionType type, @ForAll Integer pos, @ForAll String name){
         Section newSection = new Section(id, exExperiment, type, pos, name);
         assertEquals(id, newSection.getID());
         assertEquals(exExperiment, newSection.getExperiment());
@@ -49,7 +49,7 @@ public class SectionTest {
 
     @Provide
     Arbitrary<?> randomSectionType() {
-        return Arbitraries.of(SectionTypes.values());
+        return Arbitraries.of(SectionType.values());
     }
 
     @Property
@@ -66,8 +66,8 @@ public class SectionTest {
     }
 
     @ParameterizedTest
-    @EnumSource(SectionTypes.class)
-    void getAndSetType(SectionTypes type) {
+    @EnumSource(SectionType.class)
+    void getAndSetType(SectionType type) {
         exSection.setType(type);
         assertEquals(type, exSection.getType());
     }
@@ -160,10 +160,10 @@ public class SectionTest {
 
     @ParameterizedTest
     @MethodSource("itemLists")
-    void maxEvalScore(int nrExp, List<ItemTypes> itemTypes){
+    void maxEvalScore(int nrExp, List<ItemType> itemTypes){
         createExSection();
         List<ItemInterface> items = new ArrayList<>();
-        for(ItemTypes itemType : itemTypes) {
+        for(ItemType itemType : itemTypes) {
             ItemInterface item = mock(ItemInterface.class);
             when(item.getType()).thenReturn(itemType);
             items.add(item);
@@ -176,10 +176,10 @@ public class SectionTest {
 
     @ParameterizedTest
     @MethodSource("itemLists")
-    void maxMemoryScore(int nrExp, List<ItemTypes> itemTypes){
+    void maxMemoryScore(int nrExp, List<ItemType> itemTypes){
         createExSection();
         List<ItemInterface> items = new ArrayList<>();
-        for(ItemTypes itemType : itemTypes) {
+        for(ItemType itemType : itemTypes) {
             ItemInterface item = mock(ItemInterface.class);
             when(item.getType()).thenReturn(itemType);
             items.add(item);
@@ -194,18 +194,18 @@ public class SectionTest {
     static Stream<Arguments> itemLists() {
         return Stream.of(
                 of(0, List.of()),
-                of(0, List.of(ItemTypes.INFORMATION)),
-                of(0, List.of(ItemTypes.DISTRACTOR_IMG)),
-                of(0, List.of(ItemTypes.DISTRACTOR_TXT)),
-                of(1, List.of(ItemTypes.EXPERIMENT)),
-                of(1, List.of(ItemTypes.EXPERIMENT, ItemTypes.INFORMATION)),
-                of(1, List.of(ItemTypes.EXPERIMENT, ItemTypes.DISTRACTOR_IMG)),
-                of(1, List.of(ItemTypes.EXPERIMENT, ItemTypes.DISTRACTOR_TXT)),
-                of(1, List.of(ItemTypes.INFORMATION, ItemTypes.EXPERIMENT)),
-                of(1, List.of(ItemTypes.DISTRACTOR_TXT, ItemTypes.EXPERIMENT)),
-                of(1, List.of(ItemTypes.DISTRACTOR_IMG, ItemTypes.EXPERIMENT)),
-                of(2, List.of(ItemTypes.EXPERIMENT, ItemTypes.EXPERIMENT)),
-                of(4, List.of(ItemTypes.INFORMATION, ItemTypes.EXPERIMENT, ItemTypes.EXPERIMENT, ItemTypes.DISTRACTOR_IMG, ItemTypes.INFORMATION, ItemTypes.INFORMATION, ItemTypes.EXPERIMENT, ItemTypes.DISTRACTOR_IMG, ItemTypes.EXPERIMENT))
+                of(0, List.of(ItemType.INFORMATION)),
+                of(0, List.of(ItemType.DISTRACTOR_IMG)),
+                of(0, List.of(ItemType.DISTRACTOR_TXT)),
+                of(1, List.of(ItemType.EXPERIMENT)),
+                of(1, List.of(ItemType.EXPERIMENT, ItemType.INFORMATION)),
+                of(1, List.of(ItemType.EXPERIMENT, ItemType.DISTRACTOR_IMG)),
+                of(1, List.of(ItemType.EXPERIMENT, ItemType.DISTRACTOR_TXT)),
+                of(1, List.of(ItemType.INFORMATION, ItemType.EXPERIMENT)),
+                of(1, List.of(ItemType.DISTRACTOR_TXT, ItemType.EXPERIMENT)),
+                of(1, List.of(ItemType.DISTRACTOR_IMG, ItemType.EXPERIMENT)),
+                of(2, List.of(ItemType.EXPERIMENT, ItemType.EXPERIMENT)),
+                of(4, List.of(ItemType.INFORMATION, ItemType.EXPERIMENT, ItemType.EXPERIMENT, ItemType.DISTRACTOR_IMG, ItemType.INFORMATION, ItemType.INFORMATION, ItemType.EXPERIMENT, ItemType.DISTRACTOR_IMG, ItemType.EXPERIMENT))
         );
     }
 
@@ -215,7 +215,7 @@ public class SectionTest {
 
         List<ItemInterface> itemsSorted = new ArrayList<>();
         for(int i = 0; i < nr_items; i++){
-            itemsSorted.add(new Item(i, exSection, ItemTypes.INFORMATION, i,"text", "val"));
+            itemsSorted.add(new Item(i, exSection, ItemType.INFORMATION, i,"text", "val"));
         }
         List<ItemInterface> itemsRandom = new ArrayList<>(itemsSorted);
         Collections.shuffle(itemsRandom);

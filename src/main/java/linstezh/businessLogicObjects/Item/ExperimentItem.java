@@ -1,14 +1,14 @@
 package linstezh.businessLogicObjects.Item;
 
-import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
+import linstezh.businessLogicObjects.ActiveExperiment.EvalType;
 
 public class ExperimentItem extends Item {
     private int id;
     private int baseItemID;
     private String memoryChunk;
-    private EvalResponse correctEvaluation;
+    private EvalType correctEvaluation;
 
-    public ExperimentItem(int id, Item baseItem, String memoryChunk, EvalResponse correctEvaluation) {
+    public ExperimentItem(int id, Item baseItem, String memoryChunk, EvalType correctEvaluation) {
         super(baseItem.getID(), baseItem.getSection(), baseItem.getType(), baseItem.getPosition(), baseItem.getDisplayText(), baseItem.getAffectiveValue());
         this.id = id;
         this.baseItemID = baseItem.getID();
@@ -42,11 +42,11 @@ public class ExperimentItem extends Item {
         this.memoryChunk = memoryChunk;
     }
 
-    public EvalResponse getCorrectEvaluation() {
+    public EvalType getCorrectEvaluation() {
         return correctEvaluation;
     }
 
-    public void setCorrectEvaluation(EvalResponse correctEvaluation) {
+    public void setCorrectEvaluation(EvalType correctEvaluation) {
         this.correctEvaluation = correctEvaluation;
     }
 

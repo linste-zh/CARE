@@ -2,7 +2,7 @@ package linstezh.businessLogicObjects.Experiment;
 
 import linstezh.businessLogicObjects.Section.Section;
 import linstezh.businessLogicObjects.Section.SectionInterface;
-import linstezh.businessLogicObjects.Section.SectionTypes;
+import linstezh.businessLogicObjects.Section.SectionType;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
 import net.jqwik.api.PropertyDefaults;
@@ -109,7 +109,7 @@ public class ExperimentTest {
 
         List<SectionInterface> sectionsSorted = new ArrayList<>();
         for(int i = 0; i < n; i++){
-            sectionsSorted.add(new Section(i, exExperiment, SectionTypes.EXPERIMENT, i, "name"));
+            sectionsSorted.add(new Section(i, exExperiment, SectionType.EXPERIMENT, i, "name"));
         }
         List<SectionInterface> sectionsRandom = new ArrayList<>(sectionsSorted);
         Collections.shuffle(sectionsRandom);
@@ -121,10 +121,10 @@ public class ExperimentTest {
 
     @ParameterizedTest
     @MethodSource("sectionLists")
-    void getExperimentSections(int nrExp, List<SectionTypes> sectionTypes){
+    void getExperimentSections(int nrExp, List<SectionType> sectionTypes){
         createExExperiment();
         List<SectionInterface> Sections = new ArrayList<>();
-        for(SectionTypes sectionType : sectionTypes) {
+        for(SectionType sectionType : sectionTypes) {
             SectionInterface Section = mock(SectionInterface.class);
             when(Section.getType()).thenReturn(sectionType);
             Sections.add(Section);
@@ -139,18 +139,18 @@ public class ExperimentTest {
     static Stream<Arguments> sectionLists() {
         return Stream.of(
                 of(0, List.of()),
-                of(0, List.of(SectionTypes.START)),
-                of(0, List.of(SectionTypes.TRIAL)),
-                of(0, List.of(SectionTypes.END)),
-                of(1, List.of(SectionTypes.EXPERIMENT)),
-                of(1, List.of(SectionTypes.EXPERIMENT, SectionTypes.START)),
-                of(1, List.of(SectionTypes.EXPERIMENT, SectionTypes.TRIAL)),
-                of(1, List.of(SectionTypes.EXPERIMENT, SectionTypes.END)),
-                of(1, List.of(SectionTypes.START, SectionTypes.EXPERIMENT)),
-                of(1, List.of(SectionTypes.TRIAL, SectionTypes.EXPERIMENT)),
-                of(1, List.of(SectionTypes.END, SectionTypes.EXPERIMENT)),
-                of(2, List.of(SectionTypes.EXPERIMENT, SectionTypes.EXPERIMENT)),
-                of(4, List.of(SectionTypes.START, SectionTypes.EXPERIMENT, SectionTypes.EXPERIMENT, SectionTypes.END, SectionTypes.START, SectionTypes.END, SectionTypes.EXPERIMENT, SectionTypes.TRIAL, SectionTypes.EXPERIMENT))
+                of(0, List.of(SectionType.START)),
+                of(0, List.of(SectionType.TRIAL)),
+                of(0, List.of(SectionType.END)),
+                of(1, List.of(SectionType.EXPERIMENT)),
+                of(1, List.of(SectionType.EXPERIMENT, SectionType.START)),
+                of(1, List.of(SectionType.EXPERIMENT, SectionType.TRIAL)),
+                of(1, List.of(SectionType.EXPERIMENT, SectionType.END)),
+                of(1, List.of(SectionType.START, SectionType.EXPERIMENT)),
+                of(1, List.of(SectionType.TRIAL, SectionType.EXPERIMENT)),
+                of(1, List.of(SectionType.END, SectionType.EXPERIMENT)),
+                of(2, List.of(SectionType.EXPERIMENT, SectionType.EXPERIMENT)),
+                of(4, List.of(SectionType.START, SectionType.EXPERIMENT, SectionType.EXPERIMENT, SectionType.END, SectionType.START, SectionType.END, SectionType.EXPERIMENT, SectionType.TRIAL, SectionType.EXPERIMENT))
         );
     }
 

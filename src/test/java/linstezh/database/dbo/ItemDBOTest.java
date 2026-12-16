@@ -1,7 +1,7 @@
 package linstezh.database.dbo;
 
-import linstezh.businessLogicObjects.Item.ItemTypes;
-import linstezh.businessLogicObjects.Section.SectionTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
+import linstezh.businessLogicObjects.Section.SectionType;
 import net.jqwik.api.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -21,7 +21,7 @@ public class ItemDBOTest {
     }
 
     @Property(tries=100)
-    void createInitialisedItemDBO(@ForAll Integer id, @ForAll("randomItemType") ItemTypes type, @ForAll Integer pos, @ForAll String txt, @ForAll String val){
+    void createInitialisedItemDBO(@ForAll Integer id, @ForAll("randomItemType") ItemType type, @ForAll Integer pos, @ForAll String txt, @ForAll String val){
         ItemDBO newItemDBO = new ItemDBO(id, exSection, type, pos, txt, val);
         assertEquals(id, newItemDBO.getID());
         assertEquals(exSection, newItemDBO.getSection());
@@ -33,7 +33,7 @@ public class ItemDBOTest {
 
     @Provide
     Arbitrary<?> randomItemType() {
-        return Arbitraries.of(ItemTypes.values());
+        return Arbitraries.of(ItemType.values());
     }
 
     @Property
@@ -46,14 +46,14 @@ public class ItemDBOTest {
     @Property
     void getAndSetSectionID(@ForAll Integer id) {
         createExItemDBO();
-        SectionDBO newSection = new SectionDBO(id, mock(ExperimentDBO.class), SectionTypes.EXPERIMENT, 1, "name");
+        SectionDBO newSection = new SectionDBO(id, mock(ExperimentDBO.class), SectionType.EXPERIMENT, 1, "name");
         exItemDBO.setSection(newSection);
         assertEquals(newSection, exItemDBO.getSection());
     }
 
     @ParameterizedTest
-    @EnumSource(ItemTypes.class)
-    void getAndSetType(ItemTypes type) {
+    @EnumSource(ItemType.class)
+    void getAndSetType(ItemType type) {
         exItemDBO.setType(type);
         assertEquals(type, exItemDBO.getType());
     }

@@ -1,6 +1,6 @@
 package linstezh.businessLogicObjects.Item;
 
-import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
+import linstezh.businessLogicObjects.ActiveExperiment.EvalType;
 import linstezh.businessLogicObjects.Section.Section;
 import net.jqwik.api.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,16 +13,16 @@ import static org.mockito.Mockito.mock;
 
 @PropertyDefaults(tries = 20)
 public class ExperimentItemTest {
-    private final Item exBaseItem = new Item(1, mock(Section.class), ItemTypes.EXPERIMENT, 1, "txt", "val");
+    private final Item exBaseItem = new Item(1, mock(Section.class), ItemType.EXPERIMENT, 1, "txt", "val");
     private ExperimentItem exExpItem;
 
     @BeforeEach
     void createExExpItem(){
-        exExpItem = new ExperimentItem(2, exBaseItem, "chunk", EvalResponse.YES);
+        exExpItem = new ExperimentItem(2, exBaseItem, "chunk", EvalType.YES);
     }
 
     @Property(tries = 1000)
-    void createInitialisedItem(@ForAll Integer id, @ForAll String chunk, @ForAll("randomEval") EvalResponse eval){
+    void createInitialisedItem(@ForAll Integer id, @ForAll String chunk, @ForAll("randomEval") EvalType eval){
         ExperimentItem expItem = new ExperimentItem(id, exBaseItem, chunk, eval);
         assertEquals(id, expItem.getID());
         assertEquals(exBaseItem.getSection(), expItem.getSection());
@@ -37,7 +37,7 @@ public class ExperimentItemTest {
 
     @Provide
     Arbitrary<?> randomEval() {
-        return Arbitraries.of(EvalResponse.values());
+        return Arbitraries.of(EvalType.values());
     }
 
 
@@ -63,8 +63,8 @@ public class ExperimentItemTest {
     }
 
     @ParameterizedTest
-    @EnumSource(EvalResponse.class)
-    void getAndSetCorrectEvaluation(EvalResponse eval) {
+    @EnumSource(EvalType.class)
+    void getAndSetCorrectEvaluation(EvalType eval) {
         createExExpItem();
         exExpItem.setCorrectEvaluation(eval);
         assertEquals(eval, exExpItem.getCorrectEvaluation());

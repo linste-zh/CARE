@@ -1,6 +1,6 @@
 package linstezh.database.dbo;
 
-import linstezh.businessLogicObjects.Section.SectionTypes;
+import linstezh.businessLogicObjects.Section.SectionType;
 import net.jqwik.api.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -20,7 +20,7 @@ public class SectionDBOTest {
     }
 
     @Property(tries = 1000)
-    void createInitialisedSectionDBO(@ForAll Integer id, @ForAll("randomSectionType") SectionTypes type, @ForAll Integer pos, @ForAll String name){
+    void createInitialisedSectionDBO(@ForAll Integer id, @ForAll("randomSectionType") SectionType type, @ForAll Integer pos, @ForAll String name){
         SectionDBO newSectionDBO = new SectionDBO(id, exExperimentDBO, type, pos, name);
         assertEquals(id, newSectionDBO.getID());
         assertEquals(exExperimentDBO, newSectionDBO.getExperiment());
@@ -31,7 +31,7 @@ public class SectionDBOTest {
 
     @Provide
     Arbitrary<?> randomSectionType() {
-        return Arbitraries.of(SectionTypes.values());
+        return Arbitraries.of(SectionType.values());
     }
 
     @Property
@@ -50,8 +50,8 @@ public class SectionDBOTest {
     }
 
     @ParameterizedTest
-    @EnumSource(SectionTypes.class)
-    void getAndSetType(SectionTypes type) {
+    @EnumSource(SectionType.class)
+    void getAndSetType(SectionType type) {
         exSectionDBO.setType(type);
         assertEquals(type, exSectionDBO.getType());
     }

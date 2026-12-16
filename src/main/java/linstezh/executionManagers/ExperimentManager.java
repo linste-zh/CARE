@@ -3,16 +3,16 @@ package linstezh.executionManagers;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import linstezh.Main;
-import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
+import linstezh.businessLogicObjects.ActiveExperiment.EvalType;
 import linstezh.businessLogicObjects.ActiveExperiment.Participant;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantEvalResponse;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantMemResponse;
 import linstezh.businessLogicObjects.Experiment.Experiment;
 import linstezh.businessLogicObjects.Item.ExperimentItem;
 import linstezh.businessLogicObjects.Item.ItemInterface;
-import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
 import linstezh.businessLogicObjects.Section.SectionInterface;
-import linstezh.businessLogicObjects.Section.SectionTypes;
+import linstezh.businessLogicObjects.Section.SectionType;
 import linstezh.database.DatabaseManager;
 import linstezh.output.resultCSV.CsvDocumentGenerator;
 import linstezh.output.resultCSV.CsvResultsGenerator;
@@ -68,10 +68,10 @@ public class ExperimentManager{
         SectionManager sectionManager = null;
         SectionInterface section = experiment.getSections().get(nextSection);
         switch (section.getType()){
-            case SectionTypes.TRIAL -> sectionManager = new TrialSectionManager(section, this, rootController, primaryStage);
-            case SectionTypes.EXPERIMENT -> sectionManager = new ExpSectionManager(section, this, rootController, primaryStage);
-            case SectionTypes.START -> sectionManager = new StartSectionManager(section, this, rootController, primaryStage);
-            case SectionTypes.END -> sectionManager = new EndSectionManager(section, this, rootController, primaryStage);
+            case SectionType.TRIAL -> sectionManager = new TrialSectionManager(section, this, rootController, primaryStage);
+            case SectionType.EXPERIMENT -> sectionManager = new ExpSectionManager(section, this, rootController, primaryStage);
+            case SectionType.START -> sectionManager = new StartSectionManager(section, this, rootController, primaryStage);
+            case SectionType.END -> sectionManager = new EndSectionManager(section, this, rootController, primaryStage);
         }
         return sectionManager;
     }
@@ -98,7 +98,7 @@ public class ExperimentManager{
     }
 
     public void saveEvalResponse(ExperimentItem item, String response, int evalScore){
-        EvalResponse eval = EvalResponse.fromString(response);
+        EvalType eval = EvalType.fromString(response);
         ParticipantEvalResponse newPER = new ParticipantEvalResponse(item, currentParticipant, eval);
         newPER.setEvalScore(evalScore);
         evalResponses.put(item, newPER);
@@ -121,7 +121,7 @@ public class ExperimentManager{
     public List<ParticipantEvalResponse> getEvalResponsesOfSection(SectionInterface section){
         List<ItemInterface> itemsOfSection = section.getItems();
         return itemsOfSection.stream()
-                .filter(item -> item.getType() == ItemTypes.EXPERIMENT)
+                .filter(item -> item.getType() == ItemType.EXPERIMENT)
                 .map(evalResponses::get)
                 .toList();
     }
@@ -129,7 +129,7 @@ public class ExperimentManager{
     public List<ParticipantMemResponse> getMemResponsesOfSection(SectionInterface section){
         List<ItemInterface> itemsOfSection = section.getItems();
         return itemsOfSection.stream()
-                .filter(item -> item.getType() == ItemTypes.EXPERIMENT)
+                .filter(item -> item.getType() == ItemType.EXPERIMENT)
                 .map(memResponses::get)
                 .toList();
     }

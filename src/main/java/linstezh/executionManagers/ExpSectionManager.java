@@ -6,7 +6,7 @@ import javafx.scene.Parent;
 import javafx.stage.Stage;
 import linstezh.businessLogicObjects.Item.ExperimentItem;
 import linstezh.businessLogicObjects.Item.ItemInterface;
-import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
 import linstezh.businessLogicObjects.Section.SectionInterface;
 import linstezh.ui.adapters.ExpItemAdapter;
 import linstezh.ui.adapters.ImageDistractorItemAdapter;
@@ -74,22 +74,22 @@ public class ExpSectionManager implements SectionManager {
         currentItem.setDisplayDate(new Date());
 
         switch(currentItem.getType()){
-            case ItemTypes.EXPERIMENT ->  {
+            case ItemType.EXPERIMENT ->  {
                 loadExperimentItemScreen((ExperimentItem) currentItem);
                 timer = new Timer(true);
                 timer.schedule(new TimerExceeded(currentItem), manager.getTimerValue());
             }
-            case ItemTypes.DISTRACTOR_TXT -> {
+            case ItemType.DISTRACTOR_TXT -> {
                 loadTxtDistractorScreen(currentItem);
                 timer = new Timer(true);
                 timer.schedule(new TimerExceeded(currentItem), manager.getTimerValue());
             }
-            case ItemTypes.DISTRACTOR_IMG -> {
+            case ItemType.DISTRACTOR_IMG -> {
                 loadImgDistractorScreen(currentItem);
                 timer = new Timer(true);
                 timer.schedule(new TimerExceeded(currentItem), manager.getTimerValue());
             }
-            case ItemTypes.INFORMATION -> loadInformationScreen(currentItem);
+            case ItemType.INFORMATION -> loadInformationScreen(currentItem);
         }
 
     }
@@ -167,7 +167,7 @@ public class ExpSectionManager implements SectionManager {
         try {
             List<ExpItemAdapter> adaptedItems = new ArrayList<>();
             for(ItemInterface item : items){
-                if(item.getType() == ItemTypes.EXPERIMENT) {
+                if(item.getType() == ItemType.EXPERIMENT) {
                     adaptedItems.add(new ExpItemAdapter((ExperimentItem) item));
                 }
             }
@@ -232,7 +232,7 @@ public class ExpSectionManager implements SectionManager {
         @Override
         public void run() {
             Platform.runLater(() -> {
-                if(item.getType() == ItemTypes.EXPERIMENT){
+                if(item.getType() == ItemType.EXPERIMENT){
                     manager.saveEvalResponse((ExperimentItem) item, "NA", 0);
                 }
 

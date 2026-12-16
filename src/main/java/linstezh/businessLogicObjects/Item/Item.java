@@ -8,13 +8,13 @@ import java.util.Date;
 public class Item implements ItemInterface, Comparable<ItemInterface> {
     private Integer id;
     private SectionInterface section;
-    private ItemTypes type;
+    private ItemType type;
     private Integer position;
     private String displayText;
     private String affectiveValue;
     private Date displayDate;
 
-    public Item(int id, SectionInterface section, ItemTypes type, int position, String displayText, String affectiveValue){
+    public Item(int id, SectionInterface section, ItemType type, int position, String displayText, String affectiveValue){
         this.id = id;
         this.section = section;
         this.type = type;
@@ -43,11 +43,11 @@ public class Item implements ItemInterface, Comparable<ItemInterface> {
         return this.section.getID();
     }
 
-    public ItemTypes getType() {
+    public ItemType getType() {
         return type;
     }
 
-    public void setType(ItemTypes type) {
+    public void setType(ItemType type) {
         this.type = type;
     }
 

@@ -17,12 +17,12 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 public class ParticipantEvalResponseTest {
-    private final ExperimentItem exampleItem = createExpItemMockWithCorEval(EvalResponse.YES);
+    private final ExperimentItem exampleItem = createExpItemMockWithCorEval(EvalType.YES);
     private final Participant examplePar = new Participant("Name");
-    private final EvalResponse exampleProvEval = EvalResponse.YES;
+    private final EvalType exampleProvEval = EvalType.YES;
     private ParticipantEvalResponse exampleEval;
 
-    private ExperimentItem createExpItemMockWithCorEval(EvalResponse corEval){
+    private ExperimentItem createExpItemMockWithCorEval(EvalType corEval){
         ExperimentItem item = mock(ExperimentItem.class);
         when(item.getCorrectEvaluation()).thenReturn(corEval);
         return(item);
@@ -37,7 +37,7 @@ public class ParticipantEvalResponseTest {
     void getAndSetItem() {
         assertEquals(exampleItem, exampleEval.getItem());
 
-        ExperimentItem exampleItem2 = createExpItemMockWithCorEval(EvalResponse.NO);
+        ExperimentItem exampleItem2 = createExpItemMockWithCorEval(EvalType.NO);
         exampleEval.setItem(exampleItem2);
         assertEquals(exampleItem2, exampleEval.getItem());
     }
@@ -55,8 +55,8 @@ public class ParticipantEvalResponseTest {
     void getAndSetProvidedEvaluation() {
         assertEquals(exampleProvEval, exampleEval.getProvidedEvaluation());
 
-        exampleEval.setProvidedEvaluation(EvalResponse.NO);
-        assertEquals(EvalResponse.NO, exampleEval.getProvidedEvaluation());
+        exampleEval.setProvidedEvaluation(EvalType.NO);
+        assertEquals(EvalType.NO, exampleEval.getProvidedEvaluation());
     }
 
     @Test
@@ -69,7 +69,7 @@ public class ParticipantEvalResponseTest {
 
     @ParameterizedTest
     @MethodSource("testCasesValidInputs")
-    void calculateEvalScore(EvalResponse provEval, EvalResponse corEval, int expected){
+    void calculateEvalScore(EvalType provEval, EvalType corEval, int expected){
         ExperimentItem item = createExpItemMockWithCorEval(corEval);
         ParticipantEvalResponse evalRes = new ParticipantEvalResponse(item, examplePar, provEval);
         assertEquals(expected, evalRes.calculateEvalScore());
@@ -78,12 +78,12 @@ public class ParticipantEvalResponseTest {
     @ValueSource
     static Stream<Arguments> testCasesValidInputs() {
         return Stream.of(
-                of(EvalResponse.YES, EvalResponse.YES, 1),
-                of(EvalResponse.NO, EvalResponse.NO, 1),
-                of(EvalResponse.YES, EvalResponse.NO, 0),
-                of(EvalResponse.NO, EvalResponse.YES, 0),
-                of(EvalResponse.NULL, EvalResponse.YES, 0),
-                of(EvalResponse.NULL, EvalResponse.NO, 0)
+                of(EvalType.YES, EvalType.YES, 1),
+                of(EvalType.NO, EvalType.NO, 1),
+                of(EvalType.YES, EvalType.NO, 0),
+                of(EvalType.NO, EvalType.YES, 0),
+                of(EvalType.NULL, EvalType.YES, 0),
+                of(EvalType.NULL, EvalType.NO, 0)
         );
     }
 }

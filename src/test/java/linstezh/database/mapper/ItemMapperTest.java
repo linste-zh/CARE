@@ -1,7 +1,7 @@
 package linstezh.database.mapper;
 
 import linstezh.businessLogicObjects.Item.Item;
-import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
 import linstezh.businessLogicObjects.Section.Section;
 import linstezh.database.dbo.ItemDBO;
 import linstezh.database.dbo.SectionDBO;
@@ -20,7 +20,7 @@ public class ItemMapperTest {
     SectionDBO mockSectionDBO = mock(SectionDBO.class);
 
     @Property
-    void toDBO(@ForAll Integer id, @ForAll("randomItemType") ItemTypes type, @ForAll Integer pos, @ForAll String txt, @ForAll String val){
+    void toDBO(@ForAll Integer id, @ForAll("randomItemType") ItemType type, @ForAll Integer pos, @ForAll String txt, @ForAll String val){
         when(mockSection.getID()).thenReturn(1);
         when(mockSectionDBO.getID()).thenReturn(1);
 
@@ -36,7 +36,7 @@ public class ItemMapperTest {
     }
 
     @Property
-    void fromDBO(@ForAll Integer id, @ForAll("randomItemType") ItemTypes type, @ForAll Integer pos, @ForAll String txt, @ForAll String val){
+    void fromDBO(@ForAll Integer id, @ForAll("randomItemType") ItemType type, @ForAll Integer pos, @ForAll String txt, @ForAll String val){
         when(mockSection.getID()).thenReturn(1);
         when(mockSectionDBO.getID()).thenReturn(1);
 
@@ -53,7 +53,7 @@ public class ItemMapperTest {
 
     @Provide
     Arbitrary<?> randomItemType() {
-        return Arbitraries.of(ItemTypes.values());
+        return Arbitraries.of(ItemType.values());
     }
 
     @Test
@@ -61,7 +61,7 @@ public class ItemMapperTest {
         when(mockSection.getID()).thenReturn(1);
         when(mockSectionDBO.getID()).thenReturn(2);
 
-        Item item = new Item(1, mockSection, ItemTypes.EXPERIMENT, 1, "txt", "val");
+        Item item = new Item(1, mockSection, ItemType.EXPERIMENT, 1, "txt", "val");
         assertThrows(MapperForeignKeyMismatch.class, () -> ItemMapper.toDBO(item, mockSectionDBO));
     }
 
@@ -70,7 +70,7 @@ public class ItemMapperTest {
         when(mockSection.getID()).thenReturn(1);
         when(mockSectionDBO.getID()).thenReturn(2);
 
-        ItemDBO itemDBO = new ItemDBO(1, mock(SectionDBO.class), ItemTypes.EXPERIMENT, 1, "txt", "val");
+        ItemDBO itemDBO = new ItemDBO(1, mock(SectionDBO.class), ItemType.EXPERIMENT, 1, "txt", "val");
         assertThrows(MapperForeignKeyMismatch.class, () -> ItemMapper.fromDBO(itemDBO, mockSection));
     }
 }

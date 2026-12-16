@@ -1,6 +1,6 @@
 package linstezh.database.dbo;
 
-import linstezh.businessLogicObjects.Item.ItemTypes;
+import linstezh.businessLogicObjects.Item.ItemType;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
 import net.jqwik.api.PropertyDefaults;
@@ -11,7 +11,7 @@ import static org.mockito.Mockito.mock;
 
 @PropertyDefaults(tries = 20)
 public class ExperimentItemDBOTest {
-    private final ItemDBO exBaseItemDBO = new ItemDBO(1, mock(SectionDBO.class), ItemTypes.EXPERIMENT, 1, "txt", "val");
+    private final ItemDBO exBaseItemDBO = new ItemDBO(1, mock(SectionDBO.class), ItemType.EXPERIMENT, 1, "txt", "val");
     private ExperimentItemDBO exExpItemDBO;
 
     @BeforeEach
@@ -37,7 +37,7 @@ public class ExperimentItemDBOTest {
 
     @Property
     void getAndSetBaseItem(@ForAll Integer id) {
-        ItemDBO newBaseItemDBO = new ItemDBO(id, mock(SectionDBO.class), ItemTypes.EXPERIMENT, 1, "txt", "val");
+        ItemDBO newBaseItemDBO = new ItemDBO(id, mock(SectionDBO.class), ItemType.EXPERIMENT, 1, "txt", "val");
         createExExpItemDBO();
         exExpItemDBO.setBaseItem(newBaseItemDBO);
         assertEquals(newBaseItemDBO, exExpItemDBO.getBaseItem());

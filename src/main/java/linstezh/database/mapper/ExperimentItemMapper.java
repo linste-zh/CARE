@@ -1,6 +1,6 @@
 package linstezh.database.mapper;
 
-import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
+import linstezh.businessLogicObjects.ActiveExperiment.EvalType;
 import linstezh.businessLogicObjects.Item.ExperimentItem;
 import linstezh.businessLogicObjects.Item.Item;
 import linstezh.database.dbo.ExperimentItemDBO;
@@ -35,7 +35,7 @@ public class ExperimentItemMapper {
             itemDBO.getID(),
             baseItem,
             itemDBO.getMemoryChunk(),
-            EvalResponse.fromString(itemDBO.getCorrectEvaluation())
+            EvalType.fromString(itemDBO.getCorrectEvaluation())
         );
     }
 }

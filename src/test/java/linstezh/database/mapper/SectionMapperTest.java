@@ -2,7 +2,7 @@ package linstezh.database.mapper;
 
 import linstezh.businessLogicObjects.Experiment.Experiment;
 import linstezh.businessLogicObjects.Section.Section;
-import linstezh.businessLogicObjects.Section.SectionTypes;
+import linstezh.businessLogicObjects.Section.SectionType;
 import linstezh.database.dbo.ExperimentDBO;
 import linstezh.database.dbo.SectionDBO;
 import linstezh.exceptions.MapperForeignKeyMismatch;
@@ -20,7 +20,7 @@ public class SectionMapperTest {
     ExperimentDBO mockExperimentDBO = mock(ExperimentDBO.class);
 
     @Property
-    void toDBO(@ForAll Integer id, @ForAll("randomSectionType") SectionTypes type, @ForAll Integer pos, @ForAll String name){
+    void toDBO(@ForAll Integer id, @ForAll("randomSectionType") SectionType type, @ForAll Integer pos, @ForAll String name){
         when(mockExperiment.getID()).thenReturn(1);
         when(mockExperimentDBO.getID()).thenReturn(1);
 
@@ -35,7 +35,7 @@ public class SectionMapperTest {
     }
 
     @Property
-    void fromDBO(@ForAll Integer id, @ForAll("randomSectionType") SectionTypes type, @ForAll Integer pos, @ForAll String name){
+    void fromDBO(@ForAll Integer id, @ForAll("randomSectionType") SectionType type, @ForAll Integer pos, @ForAll String name){
         when(mockExperiment.getID()).thenReturn(1);
         when(mockExperimentDBO.getID()).thenReturn(1);
 
@@ -52,7 +52,7 @@ public class SectionMapperTest {
 
     @Provide
     Arbitrary<?> randomSectionType() {
-        return Arbitraries.of(SectionTypes.values());
+        return Arbitraries.of(SectionType.values());
     }
 
     @Test
@@ -60,7 +60,7 @@ public class SectionMapperTest {
         when(mockExperiment.getID()).thenReturn(1);
         when(mockExperimentDBO.getID()).thenReturn(2);
 
-        Section section = new Section(1, mockExperiment, SectionTypes.EXPERIMENT, 1, "name");
+        Section section = new Section(1, mockExperiment, SectionType.EXPERIMENT, 1, "name");
         assertThrows(MapperForeignKeyMismatch.class, () -> SectionMapper.toDBO(section, mockExperimentDBO));
     }
 
@@ -69,7 +69,7 @@ public class SectionMapperTest {
         when(mockExperiment.getID()).thenReturn(1);
         when(mockExperimentDBO.getID()).thenReturn(2);
 
-        SectionDBO sectionDBO = new SectionDBO(1, mockExperimentDBO, SectionTypes.EXPERIMENT, 1, "name");
+        SectionDBO sectionDBO = new SectionDBO(1, mockExperimentDBO, SectionType.EXPERIMENT, 1, "name");
         assertThrows(MapperForeignKeyMismatch.class, () -> SectionMapper.fromDBO(sectionDBO, mockExperiment));
     }
 }

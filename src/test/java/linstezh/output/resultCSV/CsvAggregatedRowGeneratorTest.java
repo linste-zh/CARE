@@ -1,6 +1,5 @@
 package linstezh.output.resultCSV;
 
-import javafx.beans.DefaultProperty;
 import linstezh.businessLogicObjects.ActiveExperiment.EvalResponse;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantEvalResponse;
 import linstezh.businessLogicObjects.ActiveExperiment.ParticipantMemResponse;
@@ -10,18 +9,18 @@ import linstezh.businessLogicObjects.Item.ItemInterface;
 import linstezh.businessLogicObjects.Item.ItemTypes;
 import linstezh.businessLogicObjects.Section.Section;
 import linstezh.businessLogicObjects.Section.SectionInterface;
+import linstezh.businessLogicObjects.Section.SectionTypes;
 import net.jqwik.api.*;
 import net.jqwik.api.constraints.IntRange;
 import net.jqwik.api.constraints.StringLength;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.awt.image.AreaAveragingScaleFilter;
 import java.util.ArrayList;
-import java.util.Collection;
+import java.util.Arrays;
 import java.util.List;
 
-import static org.apache.commons.collections4.FluentIterable.of;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -31,6 +30,109 @@ public class CsvAggregatedRowGeneratorTest{
     List<ItemInterface> exItems;
     List<ParticipantEvalResponse> exEvalRes;
     List<ParticipantMemResponse> exMemRes;
+
+    @Test
+    void generateHeaders(){
+        String[] headers = new String[]{
+            "experimentName",
+            "participantName",
+            "sectionName",
+            "position",
+            "type",
+            "displayTexts",
+            "affectiveValues",
+            "evals_req",
+            "evals_given",
+            "evals_maxScore",
+            "evals_totalScore",
+            "mems_req",
+            "mems_given",
+            "mem_maxScore",
+            "mem_totalScore"
+        };
+
+        assertArrayEquals(headers, CsvAggregatedRowGenerator.generateHeaders());
+    }
+
+    @Test
+    void generateRow(){
+        String experimentName = "expName";
+        String participantName = "parName";
+
+
+        List<String> displayTexts = new ArrayList<>(List.of("text1", "text2", "text3", "text4", "text5"));
+        List<String> affectiveValues = new ArrayList<>(List.of("val1", "val2", "val3", "val4", "val5"));
+        List<ItemTypes> types = new ArrayList<>(List.of(ItemTypes.INFORMATION, ItemTypes.EXPERIMENT, ItemTypes.DISTRACTOR_IMG, ItemTypes.EXPERIMENT, ItemTypes.DISTRACTOR_TXT));
+        List<EvalResponse> evals = new ArrayList<>(List.of(EvalResponse.YES, EvalResponse.NO));
+        List<String> mems = new ArrayList<>(List.of("chunk1", "chunk2"));
+
+        List<ItemInterface> sectionItems = new ArrayList<>();
+        List<ParticipantEvalResponse> evalRes = new ArrayList<>();
+        List<ParticipantMemResponse> memRes = new ArrayList<>();
+        int x = 0;
+        for(int i = 0; i < types.size(); i++){
+            Item item = mock(Item.class);
+            when(item.getType()).thenReturn(types.get(i));
+            when(item.getDisplayText()).thenReturn(displayTexts.get(i));
+            when(item.getAffectiveValue()).thenReturn(affectiveValues.get(i));
+            if(types.get(i) == ItemTypes.EXPERIMENT){
+                ParticipantMemResponse mem = mock(ParticipantMemResponse.class);
+                when(mem.getProvidedChunk()).thenReturn(mems.get(x));
+                when(mem.getMemorisationScore()).thenReturn(2);
+                memRes.add(mem);
+
+                ParticipantEvalResponse eval = mock(ParticipantEvalResponse.class);
+                when(eval.getProvidedEvaluation()).thenReturn(evals.get(x));
+                when(eval.getEvalScore()).thenReturn(1);
+                evalRes.add(eval);
+
+                ExperimentItem expItem = new ExperimentItem(x, item, mems.get(x), evals.get(x));
+                sectionItems.add(expItem);
+
+                x++;
+            }else{
+                sectionItems.add(item);
+            }
+        }
+
+
+        SectionInterface section = mock(Section.class);
+        when(section.getName()).thenReturn("secName");
+        when(section.getPosition()).thenReturn(1);
+        when(section.getType()).thenReturn(SectionTypes.EXPERIMENT);
+        when(section.maxEvalScore()).thenReturn(2);
+        when(section.maxMemoryScore()).thenReturn(4);
+        when(section.getItems()).thenReturn(sectionItems);
+
+
+
+        String[] expRow = new String[]{
+                experimentName,
+                participantName,
+                "secName",
+                "1",
+               "EXPERIMENT",
+                displayTexts.toString(),
+                affectiveValues.toString(),
+                evals.stream().map(EvalResponse::toString).toList().toString(),
+                evals.stream().map(EvalResponse::toString).toList().toString(),
+                "2",
+                "2",
+                mems.toString(),
+                mems.toString(),
+                "4",
+                "4"
+        };
+
+        assertArrayEquals(expRow, CsvAggregatedRowGenerator.generateRow(
+                experimentName,
+                participantName,
+                section,
+                evalRes,
+                memRes
+        ));
+    }
+
 
     @Property
     void extractDisplayTextsTest(@ForAll List<@StringLength() String> displayTexts) {

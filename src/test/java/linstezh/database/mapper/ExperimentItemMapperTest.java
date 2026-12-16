@@ -31,7 +31,7 @@ public class ExperimentItemMapperTest {
         assertEquals(id, expItemDBO.getID());
         assertEquals(mockItemDBO, expItemDBO.getBaseItem());
         assertEquals(chunk, expItemDBO.getMemoryChunk());
-        assertEquals(eval, expItemDBO.getCorrectEvaluation());
+        assertEquals(eval.toString(), expItemDBO.getCorrectEvaluation());
     }
 
     @Provide
@@ -40,7 +40,7 @@ public class ExperimentItemMapperTest {
     }
 
     @Property
-    void fromDBO(@ForAll Integer id, @ForAll Integer baseId, @ForAll String chunk, @ForAll String eval){
+    void fromDBO(@ForAll Integer id, @ForAll Integer baseId, @ForAll String chunk, @ForAll("randomEvalString") String eval){
         Item baseItem = new Item(baseId, mock(Section.class), ItemTypes.EXPERIMENT, 1, "text", "value");
         when(mockItemDBO.getID()).thenReturn(baseId);
         ExperimentItemDBO expItemDBO = new ExperimentItemDBO(id, mockItemDBO, chunk, eval);
@@ -55,7 +55,12 @@ public class ExperimentItemMapperTest {
         assertEquals(baseItem.getAffectiveValue(), expItem.getAffectiveValue());
         assertNull(expItem.getDisplayDate());
         assertEquals(chunk, expItem.getMemoryChunk());
-        assertEquals(eval, expItem.getCorrectEvaluation());
+        assertEquals(eval, expItem.getCorrectEvaluation().toString());
+    }
+
+    @Provide
+    Arbitrary<?> randomEvalString() {
+        return Arbitraries.of("yes", "no");
     }
 
     @Test

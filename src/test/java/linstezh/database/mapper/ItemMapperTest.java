@@ -40,7 +40,7 @@ public class ItemMapperTest {
         when(mockSection.getID()).thenReturn(1);
         when(mockSectionDBO.getID()).thenReturn(1);
 
-        ItemDBO itemDBO = new ItemDBO(id, mock(SectionDBO.class), type, pos, txt, val);
+        ItemDBO itemDBO = new ItemDBO(id, mockSectionDBO, type, pos, txt, val);
         Item item = ItemMapper.fromDBO(itemDBO, mockSection);
 
         assertEquals(id, item.getID());

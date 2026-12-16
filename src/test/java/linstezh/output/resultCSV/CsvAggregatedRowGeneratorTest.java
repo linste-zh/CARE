@@ -26,7 +26,6 @@ import static org.mockito.Mockito.when;
 
 @PropertyDefaults(tries = 50)
 public class CsvAggregatedRowGeneratorTest{
-    SectionInterface exSection = mock(Section.class);
     List<ItemInterface> exItems;
     List<ParticipantEvalResponse> exEvalRes;
     List<ParticipantMemResponse> exMemRes;

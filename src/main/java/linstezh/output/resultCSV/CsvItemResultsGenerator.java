@@ -38,8 +38,8 @@ public class CsvItemResultsGenerator implements CsvResultsGenerator{
         return csvRows;
     }
 
-    public String resultsType(){
-        return "itemised";
+    public ResultType resultsType(){
+        return ResultType.ITEMISED;
     }
 
 }

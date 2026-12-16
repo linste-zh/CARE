@@ -22,8 +22,8 @@ public class CsvAggregatedResultsGenerator implements CsvResultsGenerator{
         return csvRows;
     }
 
-    public String resultsType(){
-        return "aggregated";
+    public ResultType resultsType(){
+        return ResultType.AGGREGATED;
     }
 
 }

@@ -1,19 +1,20 @@
 package linstezh.businessLogicObjects.Item;
 
 import linstezh.businessLogicObjects.Section.Section;
+import linstezh.businessLogicObjects.Section.SectionInterface;
 
 import java.util.Date;
 
 public class Item implements ItemInterface, Comparable<ItemInterface> {
     private Integer id;
-    private Section section;
+    private SectionInterface section;
     private ItemTypes type;
     private Integer position;
     private String displayText;
     private String affectiveValue;
     private Date displayDate;
 
-    public Item(int id, Section section, ItemTypes type, int position, String displayText, String affectiveValue){
+    public Item(int id, SectionInterface section, ItemTypes type, int position, String displayText, String affectiveValue){
         this.id = id;
         this.section = section;
         this.type = type;
@@ -34,7 +35,7 @@ public class Item implements ItemInterface, Comparable<ItemInterface> {
         this.section = section;
     }
 
-    public Section getSection(){
+    public SectionInterface getSection(){
         return this.section;
     }
 

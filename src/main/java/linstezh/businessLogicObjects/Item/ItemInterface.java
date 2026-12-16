@@ -1,12 +1,13 @@
 package linstezh.businessLogicObjects.Item;
 
 import linstezh.businessLogicObjects.Section.Section;
+import linstezh.businessLogicObjects.Section.SectionInterface;
 
 import java.util.Date;
 
 public interface ItemInterface extends Comparable<ItemInterface>{
         Integer getID();
-        Section getSection();
+        SectionInterface getSection();
         Integer getSectionID();
         ItemTypes getType();
         Integer getPosition();

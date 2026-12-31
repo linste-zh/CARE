@@ -15,7 +15,11 @@ public class ExperimentDAO implements DAO{
 
     public ExperimentDAO(ConnectionSource src) throws Exception {
         this.src = src;
-        experimentDao = DaoManager.createDao(src, ExperimentDBO.class);
+        experimentDao = DaoManager.createDao(this.src, ExperimentDBO.class);
+    }
+
+    public ConnectionSource getSrc(){
+        return this.src;
     }
 
     public ExperimentDBO getByID(int id) throws databaseIdException, SQLException {
@@ -31,6 +35,7 @@ public class ExperimentDAO implements DAO{
     public List<ExperimentDBO> getAll() throws SQLException {
         return experimentDao.queryForAll();
     }
+
 
     public ExperimentDBO create(ExperimentDBO experiment) throws Exception {
         experimentDao.create(experiment);

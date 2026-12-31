@@ -18,6 +18,10 @@ public class SectionDAO implements DAO{
         sectionDao = DaoManager.createDao(src, SectionDBO.class);
     }
 
+    public ConnectionSource getSrc(){
+        return this.src;
+    }
+
     public SectionDBO getByID(int id) throws databaseIdException, SQLException {
         SectionDBO section = sectionDao.queryForId(id);
 

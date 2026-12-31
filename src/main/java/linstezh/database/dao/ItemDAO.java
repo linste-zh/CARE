@@ -18,6 +18,11 @@ public class ItemDAO implements DAO{
         itemDao = DaoManager.createDao(src, ItemDBO.class);
     }
 
+    public ConnectionSource getSrc(){
+        return this.src;
+    }
+
+
     public ItemDBO getByID(int id) throws databaseIdException, SQLException {
         ItemDBO item = itemDao.queryForId(id);
 

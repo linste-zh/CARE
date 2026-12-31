@@ -18,6 +18,10 @@ public class ExperimentItemDAO implements DAO{
         experimentItemDao = DaoManager.createDao(src, ExperimentItemDBO.class);
     }
 
+    public ConnectionSource getSrc(){
+        return this.src;
+    }
+
     public ExperimentItemDBO getByID(int id) throws databaseIdException, SQLException {
         ExperimentItemDBO expItem = experimentItemDao.queryForId(id);
 

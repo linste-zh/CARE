@@ -38,18 +38,18 @@ public class App extends Application {
         Parent root = rootLoader.load();
         RootController rootController = rootLoader.getController();
 
-        primaryStage.setOnCloseRequest(confirmCloseEventHandler);
+        this.primaryStage.setOnCloseRequest(confirmCloseEventHandler);
 
-        primaryStage.setScene(new Scene(root, 800, 600));
-        primaryStage.setMinWidth(800);
-        primaryStage.setMinHeight(600);
-        primaryStage.show();
+        this.primaryStage.setScene(new Scene(root, 800, 600));
+        this.primaryStage.setMinWidth(800);
+        this.primaryStage.setMinHeight(600);
+        this.primaryStage.show();
 
-        ExperimentManager manager = new ExperimentManager(experiment, db, primaryStage, rootController);
+        ExperimentManager manager = new ExperimentManager(experiment, db, this.primaryStage, rootController);
         manager.start();
     }
 
-    private EventHandler<WindowEvent> confirmCloseEventHandler = event -> {
+    private final EventHandler<WindowEvent> confirmCloseEventHandler = event -> {
         Alert a = new Alert(Alert.AlertType.CONFIRMATION);
         a.setTitle("Confirm exit");
         a.setContentText("Any unsaved experimental data will be irretrievably lost.");

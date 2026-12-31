@@ -22,7 +22,8 @@
         <jupiter.version>6.1.3</jupiter.version>
         <mockito.version>5.25.0</mockito.version>
         <jqwik.version>1.10.2</jqwik.version>
-        <opencsv.version>5.12.0</opencsv.version>
+        <jacoco.version>0.8.16</jacoco.version>
+        <opencsv.version>5.11.2</opencsv.version>
         <commonmark.version>0.30.0</commonmark.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <mainClass>linstezh.Main</mainClass>
@@ -144,6 +145,25 @@
                 <configuration>
                     <mainClass>${mainClass}</mainClass>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
         <resources>

@@ -27,28 +27,37 @@ import java.util.List;
 
 
 public class DatabaseManager {
-    private static final String DB_URL = "jdbc:sqlite:database/database.db";
-    private final ConnectionSource connectionSource;
     private static DatabaseManager INSTANCE;
 
-    private final ExperimentDAO experimentDAO;
-    private final SectionDAO sectionDAO;
-    private final ItemDAO itemDAO;
-    private final ExperimentItemDAO experimentItemDAO;
+    private String DB_URL;
+    private ConnectionSource connectionSource;
 
-    private DatabaseManager() throws Exception {
-        connectionSource = new JdbcConnectionSource(DB_URL);
-        experimentDAO = new ExperimentDAO(connectionSource);
-        sectionDAO = new SectionDAO(connectionSource);
-        itemDAO = new ItemDAO(connectionSource);
-        experimentItemDAO = new ExperimentItemDAO(connectionSource);
-    }
+    private ExperimentDAO experimentDAO;
+    private SectionDAO sectionDAO;
+    private ItemDAO itemDAO;
+    private ExperimentItemDAO experimentItemDAO;
 
-    public static DatabaseManager getInstance() throws Exception {
+    private DatabaseManager(){}
+
+    public static DatabaseManager getInstance(){
         if(INSTANCE == null){
             INSTANCE = new DatabaseManager();
         }
         return INSTANCE;
+    }
+
+    static void resetInstance() {
+        INSTANCE = null;
+    }
+
+    public void setUpDatabaseConnection(JdbcConnectionSource connectionSource) throws Exception {
+        this.connectionSource = connectionSource;
+        this.DB_URL = connectionSource.getUrl();
+
+        experimentDAO = new ExperimentDAO(connectionSource);
+        sectionDAO = new SectionDAO(connectionSource);
+        itemDAO = new ItemDAO(connectionSource);
+        experimentItemDAO = new ExperimentItemDAO(connectionSource);
     }
 
     public ConnectionSource getConnectionSource() {

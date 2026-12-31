@@ -3,7 +3,6 @@ module linstezh {
     requires javafx.fxml;
     requires java.desktop;
     requires java.sql;
-    //requires ormlite.core;
     requires ormlite.jdbc;
     requires com.opencsv;
     requires jdk.jfr;
@@ -12,9 +11,14 @@ module linstezh {
     requires org.commonmark;
 
     exports linstezh;  // your main package
-    exports linstezh.database.dbo;
+    exports linstezh.businessLogicObjects.ActiveExperiment;
+    exports linstezh.businessLogicObjects.Experiment;
     exports linstezh.businessLogicObjects.Item;
     exports linstezh.businessLogicObjects.Section;
+    exports linstezh.database;
+    exports linstezh.database.dbo;
+    exports linstezh.executionManagers;
+
     opens linstezh.database;
     opens linstezh.database.dbo;
     opens linstezh.database.dao;
